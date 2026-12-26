@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suflor: textul stă lângă cameră și merge după vocea ta</title>
+<meta name="description" content="Teleprompter pentru telefoane Android. Citești privind spre cameră, iar textul te urmează când vorbești și te așteaptă când taci.">
+<meta property="og:title" content="Suflor">
+<meta property="og:description" content="Textul stă lângă cameră și merge după vocea ta.">
+<meta name="theme-color" content="#17110F">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Atkinson;src:url(atkinson.ttf);font-weight:200 800;font-display:swap}
+:root{--scena:#17110f;--culise:#241a18;--margine:#4a3c37;--text:#f6ebdd;--secundar:#b8a799;--lumina:#ffc46b;--cortina:#a8323a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--scena);color:var(--text);font:400 1.125rem/1.55 Atkinson,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--lumina)}
+h1,h2{font-weight:700;line-height:1.08;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,6.2vw,4.6rem)}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+p{max-width:62ch}
+.lat{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.scena{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 72% 38%,#3a2a1a 0,transparent 100%)}
+.scena::before,.scena::after{content:"";position:absolute;top:0;bottom:0;width:clamp(14px,4vw,64px);background:repeating-linear-gradient(90deg,#7d232b 0 5px,#a8323a 9px,#c4474f 12px,#8d2932 17px,#7d232b 20px)}
+.scena::before{left:0}.scena::after{right:0}
+.erou{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(3rem,8vw,6.5rem);width:min(1120px,100% - clamp(4rem,14vw,10rem))}
+.erou p{margin-top:1.4rem;color:var(--secundar);font-size:1.25rem}
+.buton{display:inline-block;margin-top:2rem;background:var(--lumina);color:var(--scena);font-weight:700;font-size:1.2rem;text-decoration:none;padding:1rem 1.8rem;border-radius:18px;transition:background .2s}
+.buton:hover{background:#ffd591}
+.buton:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.nota{display:block;margin-top:.8rem;color:var(--secundar);font-size:1rem}
+.telefon{justify-self:center;width:min(290px,72vw);aspect-ratio:9/19;border-radius:38px;border:7px solid #0c0807;outline:1px solid var(--margine);background:linear-gradient(170deg,#9c8577,#6f5d53 60%,#54463f);position:relative;overflow:hidden}
+.camera{position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000;z-index:3;box-shadow:0 0 0 3px var(--lumina),0 0 22px 5px #ffc46b88}
+.caseta{position:absolute;top:0;left:50%;translate:-50%;width:74%;height:176px;background:#17110fee;border-radius:0 0 24px 24px;overflow:hidden;padding-top:40px;text-align:center;font-weight:700;font-size:1.13rem;line-height:1.35}
+.curge{padding-inline:.7rem;animation:curge 16s linear infinite}
+.curge p{margin:0 0 .7rem;color:var(--text);font-size:inherit}
+.caseta::after{content:"";position:absolute;inset:auto 0 0;height:50px;background:linear-gradient(transparent,#17110f)}
+.om{position:absolute;left:50%;bottom:-6%;translate:-50%;width:82%}
+@keyframes curge{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-62%)}}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.face{background:var(--culise)}
+.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:2.4rem clamp(2rem,6vw,5rem);margin-top:2.6rem}
+.lista strong{display:block;font-size:1.3rem;margin-bottom:.3rem}
+.lista p{color:var(--secundar)}
+.ecrane{display:flex;gap:clamp(1rem,3vw,2.2rem);justify-content:center;margin-top:3.5rem;flex-wrap:wrap}
+.ecrane img{width:min(250px,42vw);height:auto;border-radius:26px;border:1px solid var(--margine)}
+.ia{display:grid;grid-template-columns:1fr auto;gap:clamp(2rem,7vw,6rem);align-items:start}
+.pasi{list-style:none;padding:0;counter-reset:p;margin-top:2.2rem;display:grid;gap:1.6rem}
+.pasi li{counter-increment:p;display:grid;grid-template-columns:2.4rem 1fr}
+.pasi li::before{content:counter(p);color:var(--lumina);font-weight:700;font-size:1.7rem;line-height:1.1}
+.qr{background:var(--text);color:var(--scena);border-radius:24px;padding:1.4rem;text-align:center;width:264px;font-weight:600;line-height:1.35}
+.qr img{width:100%;height:auto;display:block;margin-bottom:.8rem}
+details{border-top:1px solid var(--margine);padding:1.1rem 0}
+details:last-of-type{border-bottom:1px solid var(--margine)}
+summary{cursor:pointer;font-weight:700;font-size:1.2rem}
+details p{margin-top:.7rem;color:var(--secundar)}
+.intrebari{margin-top:2.2rem}
+footer{padding:2.4rem 0 3.4rem;color:var(--secundar);font-size:1rem}
+@media(max-width:820px){.erou,.ia,.lista{grid-template-columns:1fr}.qr{display:none}.telefon{width:min(250px,66vw)}.ecrane img:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.curge{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="scena"><div class="lat erou">
+  <div>
+    <h1>Privești spre cameră. Textul te urmează.</h1>
+    <p>Suflor îți arată ce ai de spus chiar lângă camera telefonului. Când vorbești, textul merge odată cu tine. Când te oprești, te așteaptă.</p>
+    <a class="buton" href="https://github.com/vladguritanu20-maker/suflor/releases/latest/download/Suflor.apk">Descarcă Suflor</a>
+    <span class="nota">Pentru telefoane cu Android 13 sau mai nou. Versiunea 2.0, 4,5 MB.</span>
+  </div>
+  <div class="telefon" role="img" aria-label="Un telefon care filmează, cu textul într-o coloană îngustă sub cameră">
+    <div class="camera"></div>
+    <div class="caseta"><div class="curge"><p>Salut! Azi îți arăt cum filmezi fără să înveți textul pe de rost.</p><p>Citești firesc, cu ochii spre cameră.</p><p>Dacă te oprești, textul te așteaptă.</p><p>Și pleacă mai departe odată cu tine.</p></div></div>
+    <svg class="om" viewBox="0 0 200 230" aria-hidden="true"><path d="M8 230c4-52 38-74 92-74s88 22 92 74z" fill="#a8323a"/><path d="M78 128h44v36c0 14-44 14-44 0z" fill="#d9a888"/><ellipse cx="100" cy="88" rx="42" ry="54" fill="#e8bb9b"/><path d="M55 86c-6-50 22-66 47-66 30 0 50 22 43 66-5-20-14-31-26-34-22 6-52 2-64 34z" fill="#33231d"/></svg>
+  </div>
+</div></header>
+
+<main>
+<section><div class="lat">
+  <h2>De la text la filmarea gata, în telefon</h2>
+  <div class="lista">
+    <div><strong>Propoziția rămâne întreagă</strong><p>O vezi toată, într-o coloană îngustă, ca ochii să nu ți se plimbe pe ecran.</p></div>
+    <div><strong>Română, engleză și rusă</strong><p>Recunoaște limba textului și te urmărește în ea.</p></div>
+    <div><strong>Pornești de la o idee</strong><p>AI-ul scrie textul, îl scurtează, îl traduce sau îți propune trei începuturi. Tu îl citești și schimbi ce vrei.</p></div>
+    <div><strong>Tai și pui subtitrări</strong><p>Scoți pauzele lungi și pui textul pe imagine, fără altă aplicație.</p></div>
+  </div>
+  <div class="ecrane"><img src="ecran1.jpg" width="500" height="1014" alt="Alegi unde stă telefonul și vezi cum arată textul"><img src="ecran2.jpg" width="500" height="1014" alt="Textul scris de AI, gata de citit și corectat"><img src="ecran3.jpg" width="500" height="1014" alt="Începutul: trei pași scurți și limba în care vorbești"></div>
+</div></section>
+
+<section class="face" id="instalare"><div class="lat ia">
+  <div>
+    <h2>Cum o instalezi</h2>
+    <p style="margin-top:1rem;color:var(--secundar)">Aplicația nu e în Google Play, așa că telefonul îți cere o permisiune în plus.</p>
+    <ol class="pasi">
+      <li><span>Deschide pagina aceasta pe telefon și apasă „Descarcă Suflor”.</span></li>
+      <li><span>Deschide fișierul descărcat. Dacă telefonul te întreabă, permite browserului să instaleze aplicații.</span></li>
+      <li><span>Pe Samsung, dacă instalarea e blocată, intră în Setări, Securitate și confidențialitate, Blocare automată (Auto Blocker) și oprește-o. După instalare, pornește-o la loc.</span></li>
+      <li><span>Dacă Play Protect spune că nu cunoaște aplicația, poți alege să o verifice, apoi continui instalarea.</span></li>
+    </ol>
+    <a class="buton" href="https://github.com/vladguritanu20-maker/suflor/releases/latest/download/Suflor.apk">Descarcă Suflor</a>
+  </div>
+  <div class="qr"><img src="qr.svg" width="220" height="220" alt="Cod QR spre această pagină">Scanează cu telefonul</div>
+</div></section>
+
+<section><div class="lat">
+  <h2>Întrebări firești</h2>
+  <div class="intrebari">
+    <details><summary>Unde ajung filmările mele?</summary><p>Nicăieri. Rămân în telefon până le distribui tu sau le pui în galerie.</p></details>
+    <details><summary>Are nevoie de internet?</summary><p>Pentru AI, da. Urmărirea vocii folosește recunoașterea vocală Google din telefon, care poate avea nevoie de internet. Fără ea, muți textul cu o atingere.</p></details>
+    <details><summary>Ce se întâmplă cu vocea și cu textele?</summary><p>Vocea trece prin recunoașterea vocală Google cât timp „Urmărește vocea” e pornit. Textul pentru care ceri ajutor de la AI ajunge la serverul aplicației, pe Cloudflare, și nu îl păstrăm.</p></details>
+    <details><summary>Trebuie să îmi fac cont?</summary><p>Nu.</p></details>
+    <details><summary>Merge pe iPhone?</summary><p>Nu, deocamdată doar pe Android.</p></details>
+  </div>
+</div></section>
+</main>
+<footer><div class="lat">Făcută de Vlad Guritanu. Scrie-mi pe <a href="https://www.instagram.com/vlad_guritanu/">Instagram</a> ce ți-a plăcut și ce nu.</div></footer>
+</body></html>
