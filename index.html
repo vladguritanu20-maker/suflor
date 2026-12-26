@@ -37,9 +37,10 @@ p{max-width:62ch}
 .vechi[hidden]{display:none}
 .telefon{justify-self:center;width:min(290px,72vw);aspect-ratio:9/19;border-radius:38px;border:7px solid #0c0807;outline:1px solid var(--margine);background:linear-gradient(170deg,#9c8577,#6f5d53 60%,#54463f);position:relative;overflow:hidden}
 .camera{position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000;z-index:3;box-shadow:0 0 0 3px var(--lumina),0 0 22px 5px #ffc46b88}
-.caseta{position:absolute;top:0;left:50%;translate:-50%;width:74%;height:176px;background:#17110fee;border-radius:0 0 24px 24px;overflow:hidden;padding-top:40px;text-align:center;font-weight:700;font-size:1.13rem;line-height:1.35}
+.caseta{position:absolute;top:0;left:50%;translate:-50%;width:74%;height:176px;background:#17110f;border-radius:0 0 24px 24px;overflow:hidden;padding-top:40px;text-align:center;font-weight:700;font-size:1.13rem;line-height:1.35}
 .curge{padding-inline:.7rem;animation:curge 16s linear infinite}
 .curge p{margin:0 0 .7rem;color:var(--text);font-size:inherit}
+.caseta::before{content:"";position:absolute;inset:0 0 auto;height:36px;background:#17110f;z-index:1}
 .caseta::after{content:"";position:absolute;inset:auto 0 0;height:50px;background:linear-gradient(transparent,#17110f)}
 .om{position:absolute;left:50%;bottom:-6%;translate:-50%;width:82%}
 @keyframes curge{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-62%)}}
@@ -71,10 +72,10 @@ footer{padding:2.4rem 0 3.4rem;color:var(--secundar);font-size:1rem}
   <div>
     <h1>Privești spre cameră. Textul te urmează.</h1>
     <p>Suflor îți arată ce ai de spus chiar lângă camera telefonului. Când vorbești, textul merge odată cu tine. Când te oprești, te așteaptă.</p>
-    <a class="buton" href="https://github.com/vladguritanu20-maker/suflor/releases/latest/download/Suflor.apk">Descarcă Suflor</a>
-    <span class="nota">Versiunea 2.0, 4,5 MB</span>
+    <a class="buton descarca" href="https://github.com/vladguritanu20-maker/suflor/releases/latest/download/Suflor.apk">Descarcă Suflor</a>
+    <span class="nota versiune">Versiunea 2.0, 4,5 MB</span>
     <p class="vechi" role="status" hidden></p>
-    <p class="cere"><strong>Ai nevoie de Android 13 sau mai nou.</strong> Pe Samsung vezi versiunea în Setări, Despre telefon, Informații software, la „Versiune Android”.</p>
+    <p class="cere"><strong>Pentru Android 13 sau mai nou.</strong> Ai Android 10, 11 sau 12? Ia <a href="https://github.com/vladguritanu20-maker/suflor/releases/download/v2.1-proba/Suflor-2.1-proba.apk">versiunea de probă 2.1</a>. Pe Samsung vezi versiunea în Setări, Despre telefon, Informații software, la „Versiune Android”.</p>
   </div>
   <div class="telefon" role="img" aria-label="Un telefon care filmează, cu textul într-o coloană îngustă sub cameră">
     <div class="camera"></div>
@@ -100,13 +101,13 @@ footer{padding:2.4rem 0 3.4rem;color:var(--secundar);font-size:1rem}
     <h2>Cum o instalezi</h2>
     <p style="margin-top:1rem;color:var(--secundar)">Aplicația nu e în Google Play, așa că telefonul îți cere o permisiune în plus.</p>
     <ol class="pasi">
-      <li><span>Verifică dacă ai Android 13 sau mai nou. Pe o versiune mai veche, aplicația nu se instalează.</span></li>
+      <li><span>Verifică ce Android ai. Pentru 13 sau mai nou, ia versiunea obișnuită. Pentru 10, 11 sau 12, ia <a href="https://github.com/vladguritanu20-maker/suflor/releases/download/v2.1-proba/Suflor-2.1-proba.apk">versiunea de probă 2.1</a>.</span></li>
       <li><span>Deschide pagina aceasta pe telefon și apasă „Descarcă Suflor”.</span></li>
       <li><span>Deschide fișierul descărcat. Dacă telefonul te întreabă, permite browserului să instaleze aplicații.</span></li>
       <li><span>Pe Samsung, dacă instalarea e blocată, intră în Setări, Securitate și confidențialitate, Blocare automată (Auto Blocker) și oprește-o. După instalare, pornește-o la loc.</span></li>
       <li><span>Dacă Play Protect spune că nu cunoaște aplicația, poți alege să o verifice, apoi continui instalarea.</span></li>
     </ol>
-    <a class="buton" href="https://github.com/vladguritanu20-maker/suflor/releases/latest/download/Suflor.apk">Descarcă Suflor</a>
+    <a class="buton descarca" href="https://github.com/vladguritanu20-maker/suflor/releases/latest/download/Suflor.apk">Descarcă Suflor</a>
     <p class="vechi" hidden></p>
   </div>
   <div class="qr"><img src="qr.svg" width="220" height="220" alt="Cod QR spre această pagină">Scanează cu telefonul</div>
@@ -115,7 +116,7 @@ footer{padding:2.4rem 0 3.4rem;color:var(--secundar);font-size:1rem}
 <section><div class="lat">
   <h2>Întrebări firești</h2>
   <div class="intrebari">
-    <details><summary>De ce scrie „problemă la analizarea pachetului”?</summary><p>De obicei, telefonul are un Android mai vechi decât 13. Caută o actualizare în Setări, Actualizare software. Dacă ai deja Android 13 sau mai nou, șterge fișierul și descarcă-l din nou cu Chrome: probabil descărcarea s-a întrerupt.</p></details>
+    <details><summary>De ce scrie „problemă la analizarea pachetului”?</summary><p>De obicei, telefonul are un Android mai vechi decât 13. Pentru Android 10, 11 sau 12, descarcă <a href="https://github.com/vladguritanu20-maker/suflor/releases/download/v2.1-proba/Suflor-2.1-proba.apk">versiunea de probă 2.1</a>. Pe Android 9 sau mai vechi, Suflor nu merge. Dacă ai Android 13 sau mai nou, șterge fișierul și descarcă-l din nou cu Chrome: probabil descărcarea s-a întrerupt.</p></details>
     <details><summary>Unde ajung filmările mele?</summary><p>Nicăieri. Rămân în telefon până le distribui tu sau le pui în galerie.</p></details>
     <details><summary>Are nevoie de internet?</summary><p>Pentru AI, da. Urmărirea vocii folosește recunoașterea vocală Google din telefon, care poate avea nevoie de internet. Fără ea, muți textul cu o atingere.</p></details>
     <details><summary>Ce se întâmplă cu vocea și cu textele?</summary><p>Vocea trece prin recunoașterea vocală Google cât timp „Urmărește vocea” e pornit. Textul pentru care ceri ajutor de la AI ajunge la serverul aplicației, pe Cloudflare, și nu îl păstrăm.</p></details>
@@ -135,8 +136,16 @@ footer{padding:2.4rem 0 3.4rem;color:var(--secundar);font-size:1rem}
   } catch (e) {}
   const m = /Android (\d+)[^;)]*(; K\))?/.exec(navigator.userAgent);
   if (!v && m && !m[2]) v = +m[1];
-  if (v && v < 13) document.querySelectorAll('.vechi').forEach(e => {
-    e.textContent = `Telefonul tău pare să aibă Android ${v}, iar Suflor nu se instalează pe el. Caută întâi o actualizare în Setări, Actualizare software.`;
+  if (!v || v >= 13) return;
+  const merge = v >= 10;
+  if (merge) {
+    document.querySelectorAll('.descarca').forEach(e => { e.href = 'https://github.com/vladguritanu20-maker/suflor/releases/download/v2.1-proba/Suflor-2.1-proba.apk'; e.textContent = 'Descarcă versiunea de probă'; });
+    document.querySelector('.versiune').textContent = 'Versiunea 2.1 de probă, 4,5 MB';
+  }
+  document.querySelectorAll('.vechi').forEach(e => {
+    e.textContent = merge
+      ? `Ai Android ${v}, așa că butonul îți dă versiunea de probă. Dacă textul nu merge singur după voce, îl muți cu o atingere.`
+      : `Telefonul tău pare să aibă Android ${v}. Suflor are nevoie de Android 10 sau mai nou.`;
     e.hidden = false;
   });
 })();
